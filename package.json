@@ -5,10 +5,14 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
-    "test:ui": "playwright test --ui",
-    "test:headed": "playwright test --headed",
+    "test:smoke": "playwright test --grep \"@smoke\"",
+    "test:ui": "playwright test --grep \"@ui\"",
     "report:html": "playwright show-report",
-    "report:allure": "allure generate ./allure-results -o ./allure-report --clean && allure open ./allure-report"
+    "clean:allure": "rimraf allure-results allure-report",
+    "test:allure": "npm run clean:allure && playwright test",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "format": "prettier --write ."
   },
   "keywords": [],
   "author": "",
@@ -17,6 +21,8 @@
   "devDependencies": {
     "@playwright/test": "^1.58.2",
     "allure-commandline": "^2.36.0",
-    "allure-playwright": "^3.4.5"
+    "allure-playwright": "^3.4.5",
+    "prettier": "^3.8.1",
+    "rimraf": "^6.1.3"
   }
 }
